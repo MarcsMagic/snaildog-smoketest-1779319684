@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "name": "Demo Restaurant",
+    "industry": "gastronomie",
+    "tagline": "Demo-Site, generiert per snaildog",
+    "city": "Klagenfurt",
+    "isDemo": true,
+    "disclaimerText": "Unverbindlicher Entwurf — kein offizielles Angebot des Unternehmens."
+  },
+  "design": {
+    "palette": {
+      "primary": "#2a1810",
+      "accent": "#c9805a",
+      "background": "#fbf7f2",
+      "foreground": "#1a0e08",
+      "muted": "#8a7464"
+    },
+    "fonts": { "display": "Fraunces", "body": "Inter" },
+    "motion_intensity": "medium"
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "variant": "image-immersive",
+      "eyebrow": "Restaurant am See",
+      "headline": "Wo der Sonnenuntergang Teil der Speisekarte ist.",
+      "subheadline": "Mediterrane Küche mit regionalen Produkten — direkt am Wörthersee.",
+      "cta_primary": { "label": "Tisch reservieren", "href": "#kontakt" },
+      "cta_secondary": { "label": "Speisekarte", "href": "#menu" }
+    },
+    {
+      "id": "menu",
+      "kicker": "Unsere Karte",
+      "headline": "Was wir kochen",
+      "intro": "Mediterrane Tradition, regional interpretiert — das ist unser Versprechen.",
+      "items": [
+        { "title": "Vorspeisen", "description": "Frisches Sauerteigbrot, hausgemachte Aufstriche, Burrata mit Tomate." },
+        { "title": "Hauptgang", "description": "Risotto vom Reisbauern aus Polesine, Lammkarree vom Lavanttal." },
+        { "title": "Dessert", "description": "Tiramisu nach Großmutter-Rezept, Eis aus eigener Manufaktur." }
+      ]
+    },
+    {
+      "id": "testimonials",
+      "headline": "Was unsere Gäste sagen",
+      "items": [
+        { "quote": "Das Risotto allein ist die Fahrt wert.", "author": "Maria K.", "rating": 5, "source": "Google" },
+        { "quote": "Wir kommen seit Jahren her — nie enttäuscht.", "author": "Thomas B.", "rating": 5, "source": "Google" },
+        { "quote": "Aussicht, Service, Küche. Alles stimmt.", "author": "Elena P.", "rating": 5, "source": "TripAdvisor" }
+      ]
+    },
+    {
+      "id": "contact",
+      "headline": "So erreichen Sie uns",
+      "address": "Seepromenade 12, 9220 Velden am Wörthersee",
+      "phone": "+43 4274 12345",
+      "email": "reservierung@beachhouse.example",
+      "hours": ["Mo-Fr 17:00-23:00", "Sa-So 12:00-23:00"],
+      "cta": { "label": "Tisch reservieren", "href": "tel:+43427412345" }
+    }
+  ]
+}

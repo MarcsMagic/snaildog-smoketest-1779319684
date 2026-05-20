@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/* ─── Design tokens ─────────────────────────────────────────────────────
+   Filled in at build time by Site.astro via inline CSS variables.
+   These defaults are a safe fallback if site.json's design block is empty. */
+:root {
+  --color-primary: #1f2937;
+  --color-accent: #0ea5e9;
+  --color-bg: #ffffff;
+  --color-fg: #0f172a;
+  --color-muted: #64748b;
+
+  --font-display: "Inter", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+
+  --motion: 1;       /* 0..1 multiplier for animation distances/durations */
+}
+
+@theme {
+  --color-primary: var(--color-primary);
+  --color-accent: var(--color-accent);
+  --color-bg: var(--color-bg);
+  --color-fg: var(--color-fg);
+  --color-muted: var(--color-muted);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, .display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+/* Container with comfortable horizontal padding at every breakpoint */
+.container-x {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+@media (min-width: 768px) {
+  .container-x {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Demo disclaimer banner — always visible per legal req */
+.demo-banner {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--color-fg);
+  color: var(--color-bg);
+  text-align: center;
+  font-size: 0.75rem;
+  padding: 0.4rem 1rem;
+  letter-spacing: 0.02em;
+  opacity: 0.92;
+}
+
+/* A pleasant CTA button — used everywhere */
+.btn-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.5rem;
+  background: var(--color-accent);
+  color: white;
+  border-radius: 8px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+  text-decoration: none;
+}
+.btn-cta:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.5rem;
+  background: transparent;
+  color: var(--color-fg);
+  border: 1px solid color-mix(in oklab, var(--color-fg) 20%, transparent);
+  border-radius: 8px;
+  font-weight: 500;
+  transition: background 0.15s ease;
+  text-decoration: none;
+}
+.btn-secondary:hover {
+  background: color-mix(in oklab, var(--color-fg) 6%, transparent);
+}
+
+/* Honor the user's reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,42 @@
+---
+/**
+ * Wraps every page: <html>, <head> with theme CSS variables + Google
+ * fonts, sticky demo banner, footer with the legal disclaimer.
+ */
+import "../styles/global.css";
+import { site } from "@lib/site";
+import { buildThemeCss, fontHref } from "@lib/theme";
+
+interface Props { title?: string }
+const { title } = Astro.props;
+const themeCss = buildThemeCss(site);
+const fontUrl = fontHref(site);
+const pageTitle = title ?? `${site.meta.name} — ${site.meta.tagline ?? site.meta.city ?? ""}`;
+const disclaimer = site.meta.disclaimerText ?? "Unverbindlicher Entwurf — kein offizielles Angebot des Unternehmens.";
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={site.meta.tagline ?? ""} />
+    {fontUrl && <link rel="preconnect" href="https://fonts.googleapis.com" />}
+    {fontUrl && <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />}
+    {fontUrl && <link href={fontUrl} rel="stylesheet" />}
+    <style set:html={themeCss}></style>
+  </head>
+  <body>
+    {site.meta.isDemo && (
+      <div class="demo-banner">{disclaimer}</div>
+    )}
+    <slot />
+    <footer class="border-t border-[color-mix(in_oklab,var(--color-fg)_10%,transparent)] py-10">
+      <div class="container-x text-sm text-[var(--color-muted)] flex flex-col sm:flex-row gap-3 sm:justify-between">
+        <div>© {new Date().getFullYear()} {site.meta.name}</div>
+        <div>Demo-Site · generiert mit snaildog · {disclaimer}</div>
+      </div>
+    </footer>
+  </body>
+</html>

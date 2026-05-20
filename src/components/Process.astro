@@ -1,0 +1,29 @@
+---
+import type { Section } from "@lib/site";
+import FadeIn from "./FadeIn";
+
+interface Props { section: Extract<Section, { id: "process" | "how-it-works" }> }
+const { section } = Astro.props;
+---
+
+<section id={section.id} class="py-20 md:py-28 bg-[color-mix(in_oklab,var(--color-fg)_3%,transparent)]">
+  <div class="container-x">
+    <FadeIn client:visible className="max-w-3xl mb-14">
+      <h2 class="display text-3xl md:text-5xl font-bold">{section.headline}</h2>
+    </FadeIn>
+
+    <ol class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {section.steps.map((s, i) => (
+        <FadeIn client:visible delay={i * 0.1}>
+          <li class="relative pl-12 md:pl-0 md:pt-12">
+            <div class="absolute md:relative left-0 top-0 w-9 h-9 rounded-full flex items-center justify-center font-semibold text-white text-sm" style="background: var(--color-accent);">
+              {String(i + 1).padStart(2, "0")}
+            </div>
+            <h3 class="text-lg md:text-xl font-semibold mt-0 md:mt-5">{s.title}</h3>
+            <p class="mt-2 text-[var(--color-muted)] leading-relaxed">{s.description}</p>
+          </li>
+        </FadeIn>
+      ))}
+    </ol>
+  </div>
+</section>

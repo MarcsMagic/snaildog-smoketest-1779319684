@@ -1,0 +1,43 @@
+---
+/**
+ * Single landing page. Reads the per-project site.json (typed in @lib/site)
+ * and dispatches each section to its matching component.
+ *
+ * The renderer drops the right site.json + assets into this kit per project —
+ * everything else (palette, fonts, sections, copy) is data-driven.
+ */
+import Site from "@layouts/Site.astro";
+import { site } from "@lib/site";
+import Hero from "@components/Hero.astro";
+import Services from "@components/Services.astro";
+import Testimonials from "@components/Testimonials.astro";
+import Philosophy from "@components/Philosophy.astro";
+import Gallery from "@components/Gallery.astro";
+import Process from "@components/Process.astro";
+import FAQ from "@components/FAQ.astro";
+import Pricing from "@components/Pricing.astro";
+import Contact from "@components/Contact.astro";
+import CTABanner from "@components/CTABanner.astro";
+
+const SERVICE_IDS = new Set(["services", "menu", "programs", "treatments", "practice-areas"]);
+const PHIL_IDS = new Set(["philosophy", "about", "story", "team"]);
+const GALLERY_IDS = new Set(["gallery", "projects", "case-studies"]);
+const PROC_IDS = new Set(["process", "how-it-works"]);
+const PRICING_IDS = new Set(["pricing", "packages"]);
+---
+
+<Site>
+  {site.sections.map((section) => {
+    if (section.id === "hero") return <Hero section={section} />;
+    if (SERVICE_IDS.has(section.id)) return <Services section={section as any} />;
+    if (section.id === "testimonials") return <Testimonials section={section} />;
+    if (PHIL_IDS.has(section.id)) return <Philosophy section={section as any} />;
+    if (GALLERY_IDS.has(section.id)) return <Gallery section={section as any} />;
+    if (PROC_IDS.has(section.id)) return <Process section={section as any} />;
+    if (section.id === "faq") return <FAQ section={section} />;
+    if (PRICING_IDS.has(section.id)) return <Pricing section={section as any} />;
+    if (section.id === "contact") return <Contact section={section} />;
+    if (section.id === "cta-banner") return <CTABanner section={section} />;
+    return null;
+  })}
+</Site>

@@ -1,0 +1,28 @@
+---
+import type { Section } from "@lib/site";
+import FadeIn from "./FadeIn";
+
+type PhilosophySection = Extract<Section, { id: "philosophy" | "about" | "story" | "team" }>;
+interface Props { section: PhilosophySection }
+const { section } = Astro.props;
+const paragraphs = section.paragraphs ?? (section.body ? [section.body] : []);
+---
+
+<section id={section.id} class="py-20 md:py-28">
+  <div class="container-x grid md:grid-cols-12 gap-10 items-center">
+    <FadeIn client:visible className="md:col-span-7 max-w-2xl">
+      {section.kicker && (
+        <div class="text-sm uppercase tracking-[0.2em] mb-4 text-[var(--color-accent)]">{section.kicker}</div>
+      )}
+      <h2 class="display text-3xl md:text-5xl font-bold">{section.headline}</h2>
+      <div class="mt-6 space-y-5 text-lg text-[var(--color-muted)] leading-relaxed">
+        {paragraphs.map((p) => <p>{p}</p>)}
+      </div>
+    </FadeIn>
+    {section.image?.src && (
+      <FadeIn client:visible delay={0.15} className="md:col-span-5 rounded-2xl overflow-hidden aspect-[4/5]">
+        <img src={section.image.src} alt={section.headline} loading="lazy" class="w-full h-full object-cover" />
+      </FadeIn>
+    )}
+  </div>
+</section>

@@ -1,0 +1,58 @@
+---
+import type { Section } from "@lib/site";
+import FadeIn from "./FadeIn";
+import { Phone, Mail, MapPin, Clock } from "lucide-react";
+
+interface Props { section: Extract<Section, { id: "contact" }> }
+const { section } = Astro.props;
+const hours = Array.isArray(section.hours) ? section.hours : section.hours ? [section.hours] : [];
+---
+
+<section id="kontakt" class="py-20 md:py-28 bg-[var(--color-fg)] text-[var(--color-bg)]">
+  <div class="container-x">
+    <FadeIn client:visible>
+      <h2 class="display text-3xl md:text-5xl font-bold">{section.headline}</h2>
+    </FadeIn>
+
+    <div class="mt-12 grid md:grid-cols-2 gap-10">
+      <FadeIn client:visible delay={0.1}>
+        <div class="space-y-5 text-lg">
+          {section.address && (
+            <div class="flex items-start gap-3">
+              <MapPin size={22} className="mt-1 shrink-0 opacity-80" />
+              <div>{section.address}</div>
+            </div>
+          )}
+          {section.phone && (
+            <div class="flex items-start gap-3">
+              <Phone size={22} className="mt-1 shrink-0 opacity-80" />
+              <a href={`tel:${section.phone.replace(/[^+0-9]/g, "")}`} class="hover:underline">{section.phone}</a>
+            </div>
+          )}
+          {section.email && (
+            <div class="flex items-start gap-3">
+              <Mail size={22} className="mt-1 shrink-0 opacity-80" />
+              <a href={`mailto:${section.email}`} class="hover:underline">{section.email}</a>
+            </div>
+          )}
+          {hours.length > 0 && (
+            <div class="flex items-start gap-3">
+              <Clock size={22} className="mt-1 shrink-0 opacity-80" />
+              <div class="space-y-1">
+                {hours.map((h) => <div>{h}</div>)}
+              </div>
+            </div>
+          )}
+        </div>
+      </FadeIn>
+
+      {section.cta && (
+        <FadeIn client:visible delay={0.2}>
+          <div class="md:text-right">
+            <a class="btn-cta inline-flex" href={section.cta.href}>{section.cta.label}</a>
+          </div>
+        </FadeIn>
+      )}
+    </div>
+  </div>
+</section>

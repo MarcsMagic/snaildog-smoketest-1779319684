@@ -1,0 +1,27 @@
+---
+import type { Section } from "@lib/site";
+import FadeIn from "./FadeIn";
+import { ChevronRight } from "lucide-react";
+
+interface Props { section: Extract<Section, { id: "cta-banner" }> }
+const { section } = Astro.props;
+---
+
+<section class="py-16 md:py-20">
+  <div class="container-x">
+    <FadeIn client:visible>
+      <div class="rounded-3xl p-10 md:p-16 text-center relative overflow-hidden" style="background: linear-gradient(135deg, var(--color-primary), color-mix(in oklab, var(--color-primary) 60%, var(--color-accent)))">
+        <h2 class="display text-3xl md:text-5xl font-bold text-white max-w-3xl mx-auto">{section.headline}</h2>
+        {section.subheadline && (
+          <p class="mt-5 text-lg text-white/80 max-w-2xl mx-auto leading-relaxed">{section.subheadline}</p>
+        )}
+        <div class="mt-8">
+          <a class="btn-cta" href={section.cta.href}>
+            {section.cta.label}
+            <ChevronRight size={18} />
+          </a>
+        </div>
+      </div>
+    </FadeIn>
+  </div>
+</section>
